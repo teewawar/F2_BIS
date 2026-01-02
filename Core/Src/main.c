@@ -31,6 +31,8 @@
 /* USER CODE BEGIN Includes */
 #include "F2/display.h"
 #include "F2/timers.h"
+#include "F2/bp.h"
+#include "F2/trait.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -105,6 +107,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
   timersInit();
   displayInit();
+  bpInit();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -114,7 +117,8 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-
+	  bpDetectAppui();
+	  trait();
   }
   /* USER CODE END 3 */
 }

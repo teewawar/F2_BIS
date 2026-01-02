@@ -1,4 +1,6 @@
+
 #include "gpio.h"
+#include "F2/display.h"
 
 #define ALL_DIGITS_OFF GPIOB->BSRR = GPIO_BSRR_BS10 | GPIO_BSRR_BS2 | GPIO_BSRR_BS1 |GPIO_BSRR_BS0;
 #define ALL_SEG_OFF GPIOA->BSRR = GPIO_BSRR_BS0|GPIO_BSRR_BS1|GPIO_BSRR_BS2|GPIO_BSRR_BS3|GPIO_BSRR_BS4|GPIO_BSRR_BS5|GPIO_BSRR_BS6|GPIO_BSRR_BS7;
@@ -56,4 +58,15 @@ void displayInit(void)
 	nb_a_afficher[1] = 9;
 	nb_a_afficher[2] = 7;
 	nb_a_afficher[3] = 4;
+}
+
+void displayNbrVersDigits(uint16_t nombre)
+{
+	if( nombre > 9999 )
+		nombre = 9999;  // sécurité, au cas où
+
+	nb_a_afficher[0] = (nombre / 1000) % 10;  // milliers
+	nb_a_afficher[1] = (nombre / 100)  % 10;  // centaines
+	nb_a_afficher[2] = (nombre / 10)   % 10;  // dizaines
+	nb_a_afficher[3] =  nombre         % 10;  // unités
 }
